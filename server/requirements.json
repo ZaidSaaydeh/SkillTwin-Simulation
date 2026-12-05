@@ -1,0 +1,196 @@
+{
+  "it_u4": {
+    "R1": {
+      "name": {
+        "en": "Connect every device the network needs to the right device.",
+        "ar": "توصيل كل جهاز تحتاجه الشبكة بالجهاز الصحيح."
+      },
+      "hints": [
+        {
+          "en": "Which device lets several computers in the same office connect to each other?",
+          "ar": "أي جهاز بيخلي كذا كمبيوتر بنفس المكتب يتصلوا ببعض؟"
+        },
+        {
+          "en": "Which device connects the office network to the internet?",
+          "ar": "أي جهاز بيوصل شبكة المكتب بالإنترنت؟"
+        }
+      ]
+    },
+    "R2": {
+      "name": {
+        "en": "Give every device a unique IP address in the same network, with the router as the gateway.",
+        "ar": "إعطاء كل جهاز عنوان IP فريد بنفس الشبكة، والراوتر كبوابة."
+      },
+      "hints": [
+        {
+          "en": "Look at the first three numbers of each address. Are they the same?",
+          "ar": "شوف أول ثلاث أرقام بكل عنوان. هل هي نفسها؟"
+        }
+      ]
+    },
+    "R3": {
+      "name": {
+        "en": "Test the network with ipconfig and ping.",
+        "ar": "فحص الشبكة باستخدام ipconfig و ping."
+      },
+      "hints": []
+    },
+    "R4": {
+      "name": {
+        "en": "Reach a working network: every required ping succeeds.",
+        "ar": "الوصول لشبكة شغالة: كل اختبارات ping المطلوبة تنجح."
+      },
+      "hints": []
+    },
+    "R5": {
+      "name": {
+        "en": "Apply basic security (firewall on, admin password changed) and avoid unsafe settings.",
+        "ar": "تطبيق أمن أساسي (تشغيل الجدار الناري، تغيير كلمة سر المدير) وتجنب الإعدادات غير الآمنة."
+      },
+      "hints": []
+    },
+    "R6": {
+      "name": {
+        "en": "Outline why you connected the devices the way you did.",
+        "ar": "توضيح سبب توصيل الأجهزة بالطريقة اللي اخترتها."
+      },
+      "hints": []
+    },
+    "R7": {
+      "name": {
+        "en": "Collect feedback from a user about the network.",
+        "ar": "أخذ رأي مستخدم في الشبكة."
+      },
+      "hints": []
+    },
+    "R8": {
+      "name": {
+        "en": "Give a reason for a possible improvement to the network.",
+        "ar": "اقتراح تحسين للشبكة مع ذكر سببه."
+      },
+      "hints": []
+    },
+    "R9": {
+      "name": {
+        "en": "Explain your IP addressing decisions.",
+        "ar": "شرح قراراتك في توزيع عناوين IP."
+      },
+      "hints": []
+    },
+    "R10": {
+      "name": {
+        "en": "Justify the security measures you applied.",
+        "ar": "تبرير إجراءات الأمن اللي طبقتها."
+      },
+      "hints": []
+    },
+    "R11": {
+      "name": {
+        "en": "Set folder permissions per user group and justify them.",
+        "ar": "ضبط صلاحيات المجلدات حسب مجموعات المستخدمين وتبريرها."
+      },
+      "hints": []
+    }
+  },
+  "bus_u3": {
+    "R1": {
+      "name": {
+        "en": "Explain the purpose of a cash flow forecast for the café.",
+        "ar": "شرح الغرض من توقعات التدفق النقدي للمقهى."
+      },
+      "hints": []
+    },
+    "R2": {
+      "name": {
+        "en": "Explain the purpose of break-even analysis for the café.",
+        "ar": "شرح الغرض من تحليل نقطة التعادل للمقهى."
+      },
+      "hints": []
+    },
+    "R3": {
+      "name": {
+        "en": "Calculate the break-even point in cups per month.",
+        "ar": "حساب نقطة التعادل بعدد الأكواب في الشهر."
+      },
+      "hints": [
+        {
+          "en": "Think about the link between costs and the number of cups sold.",
+          "ar": "فكّر في العلاقة بين التكاليف وعدد الأكواب المباعة."
+        },
+        {
+          "en": "Work out the difference between the selling price and the variable cost of one cup.",
+          "ar": "احسب الفرق بين سعر البيع والتكلفة المتغيرة للكوب الواحد."
+        },
+        {
+          "en": "Use that difference to find how many cups cover the fixed costs.",
+          "ar": "استخدم هذا الفرق لتعرف كم كوب يغطي التكاليف الثابتة."
+        }
+      ]
+    },
+    "R4": {
+      "name": {
+        "en": "Calculate the closing cash balance for each of the three months.",
+        "ar": "حساب الرصيد النقدي الختامي لكل شهر من الأشهر الثلاثة."
+      },
+      "hints": [
+        {
+          "en": "Net cash flow = inflows - outflows.",
+          "ar": "صافي التدفق النقدي = التدفقات الداخلة - التدفقات الخارجة."
+        },
+        {
+          "en": "Closing balance = opening balance + net cash flow.",
+          "ar": "الرصيد الختامي = الرصيد الافتتاحي + صافي التدفق النقدي."
+        }
+      ]
+    },
+    "R5": {
+      "name": {
+        "en": "Identify the month(s) with a cash shortfall.",
+        "ar": "تحديد الشهر أو الأشهر التي فيها نقص في السيولة."
+      },
+      "hints": []
+    },
+    "R6": {
+      "name": {
+        "en": "Recalculate the forecast after the late customer payment.",
+        "ar": "إعادة حساب التوقعات بعد تأخر دفعة الزبون."
+      },
+      "hints": []
+    },
+    "R7": {
+      "name": {
+        "en": "Analyse why month 1 is risky using the break-even point.",
+        "ar": "تحليل سبب خطورة الشهر الأول باستخدام نقطة التعادل."
+      },
+      "hints": []
+    },
+    "R8": {
+      "name": {
+        "en": "Explain how the late payment affects cash in month 1.",
+        "ar": "شرح أثر تأخر الدفعة على النقد في الشهر الأول."
+      },
+      "hints": []
+    },
+    "R9": {
+      "name": {
+        "en": "Choose an action and explain how it helps the café.",
+        "ar": "اختيار إجراء وشرح كيف يساعد المقهى."
+      },
+      "hints": []
+    },
+    "R10": {
+      "name": {
+        "en": "Evaluate a drawback or risk of the chosen action.",
+        "ar": "تقييم عيب أو خطر للإجراء المختار."
+      },
+      "hints": []
+    },
+    "R11": {
+      "name": {
+        "en": "Judge which risk matters most for the café and why.",
+        "ar": "الحكم على أي خطر هو الأهم للمقهى ولماذا."
+      },
+      "hints": []
+    }
+  }
+}

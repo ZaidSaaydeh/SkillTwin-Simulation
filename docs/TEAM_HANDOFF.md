@@ -2,7 +2,7 @@
 
 ## Prepared component
 
-This standalone simulator is prepared for delivery on the private SkillTwin-Simulation repository. The local development branch retains the checkpoint history. The shared Replit application awaits inspection after the team supplies access.
+This standalone simulator is prepared for delivery on the existing SkillTwin-Simulation repository. The final release is based on local development commit 0195e6f and contains the Teacher Dashboard and Skill Intelligence Studio design. The local development branch retains its checkpoint history. Follow the [updated Replit integration guide](REPLIT_INTEGRATION.md) for setup, engine connectivity and storage requirements. The shared Replit application awaits inspection after the team supplies access.
 
 The component contains the server, src, tests, docs and public/media trees, package manifest, lockfile and Vite configuration. React, React DOM and Lucide are runtime dependencies. Vite, TypeScript, Playwright and Prettier are development dependencies. Node 24 supplies SQLite. The lockfile and pnpm workspace policy allow esbuild’s installation script.
 
@@ -12,13 +12,13 @@ Inspect the shared React and Node application before merging. Reuse its existing
 
 Keep the existing engine/ directory and its virtual environment. Its Linux startup is `bash engine/rag/start.sh`, including the existing Nix libstdc++ handling. Set ENGINE_URL to the internal service URL. Configure simulation startup separately or have the team’s supervisor start both processes. Set SIM_HOST=0.0.0.0 and the assigned external application port only when deploying with authorization. Keep the engine private.
 
-Use COOKIE_SECURE=1 behind HTTPS and a writable persistent SIM_DB path. Ensure only one simulation process owns the database until worker leases are added. The deployment platform’s disk lifetime, restart behavior and memory allowance need verification. The NLI and local embedding models are substantial. Avoid duplicate warm-ups in multiple engine processes.
+Use COOKIE_SECURE=1 behind HTTPS and one simulation process per SQLite database. A writable SIM_DB path supports workspace testing. Production persistence on Replit requires a durable storage integration because published-app filesystem writes reset when publishing. Follow the [persistence section](REPLIT_INTEGRATION.md#persistence-and-future-publishing) before a future deployment. The NLI and local embedding models are substantial. Avoid duplicate warm-ups in multiple engine processes.
 
 ### Replit setup sequence
 
 1. Select Node 24+ in the shared application environment. From the simulator checkout run `pnpm install --frozen-lockfile` and `pnpm build`.
 2. Configure the existing engine startup to listen on port 8000. Check `GET /health` from the same workspace. Keep the engine's credentials in Replit Secrets.
-3. Set `ENGINE_URL=http://127.0.0.1:8000`, `SIM_HOST=0.0.0.0`, `SIM_PORT` to the application’s assigned port, and `COOKIE_SECURE=1` for HTTPS. Provision a writable persistent `SIM_DB` path before accepting real student activity.
+3. Set `ENGINE_URL=http://127.0.0.1:8000`, `SIM_HOST=0.0.0.0`, `SIM_PORT` to the application's mapped internal port, and `COOKIE_SECURE=1` for HTTPS. Use a writable `SIM_DB` for fictional workspace testing and resolve durable production persistence before accepting real student activity.
 4. Start the integrated app using the existing supervisor. For a standalone staging instance, run `pnpm start` from this checkout and route the public preview to the simulator port.
 5. Submit a fictional attempt and verify the displayed report, evidence IDs and feedback. Restart and reopen the saved attempt, then switch the report to Arabic. The guided demo should produce two actual engine reports.
 

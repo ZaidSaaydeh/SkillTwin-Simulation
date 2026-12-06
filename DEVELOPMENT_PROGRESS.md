@@ -150,3 +150,10 @@ Visual audit caught the mobile review control covering mission navigation and in
 - Production build and 23 regression tests passed. Claim-free live assessment passed incomplete, complete and corrected topology cases. Student, keyboard/touch and teacher browser suites passed. Full live and guided-demo checks are still running.
 - Audited 105 tracked paths and 86 text files. No forbidden paths or confirmed secret patterns. Reviewed one scanner false positive caused by the simulated keep_default_admin_password action identifier. The classroom fixture has five explicitly fictional learner records and the 11 shipped photographic/screenshot assets have no EXIF fields.
 - Next step is to collect the remaining checks, finish the release/Replit guide, audit the final committed tree, preserve the old main under a tag, and fast-forward publish. Replit deployment is outside this authorization.
+
+## Final release verification and publication handoff - 6 December 2026
+
+- Completed a frozen-lockfile install, production build and all 23 regression tests in the clean release worktree. All four Chrome suites passed on identical source, including the real U-to-D guided assessment and Arabic feedback. Live Networking, Finance and claim-free assessment checks passed.
+- Added docs/RELEASE_2026_12_06.md and docs/REPLIT_INTEGRATION.md. Updated README and the team handoff with preview setup, internal engine routing, secure cookies and the explicit production SQLite persistence integration requirement. Historical Arabic completion notes now link to the release report.
+- The final source derives from 0195e6f, with documentation-only additions for publication. This release branch descends from previous main 55afd52. Preserve that commit through initial-release-2026-12-05 and publish using a regular fast-forward push.
+- Remaining delivery action is the final committed-tree audit, atomic main/tag push and independent remote hash/tree/visibility verification. Replit deployment remains outside this request. Shared storage, teacher authorization and valid-key Gemini validation remain integration work.

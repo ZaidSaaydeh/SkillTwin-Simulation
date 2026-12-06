@@ -1,5 +1,7 @@
 # Testing and quality audit
 
+The [final release verification](RELEASE_2026_12_06.md) records the checks rerun for GitHub publication on 6 December, including a fresh-worktree install/build, 23 passing tests, four browser suites and real local assessment. The sections below retain the earlier verification history.
+
 Executed locally on 5 December 2026 with Node 24, Python 3.12 and Google Chrome. All numbers below refer to executed checks. Local functional verification is complete, subject to the remaining external validation gates below.
 
 ## Executed checks

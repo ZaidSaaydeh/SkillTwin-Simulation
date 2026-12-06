@@ -30,4 +30,3 @@ The dashboard and notes share the simulator’s existing same-origin browser cap
 ## Replit and UI handoff
 
 Use the existing simulator and engine startup instructions in [Team handoff](TEAM_HANDOFF.md). Teacher routes work on the same origin as the student app. Keep engine connectivity server-side. The Skill Intelligence Studio design provides overview, skill intelligence, directory and review navigation, with a dedicated learner detail page. Desktop heatmaps and mobile skill cards lead to the learner's evidence. The detail view includes the Skill Signature, chronological history, comparison controls and the original notes. Source labels, formative practice levels and review flags remain visible in both themes. See [UI handoff](UI_HANDOFF.md) for components and [design verification](DESIGN_VERIFICATION.md) for screenshots and tests.
-

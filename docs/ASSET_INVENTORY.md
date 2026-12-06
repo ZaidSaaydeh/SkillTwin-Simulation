@@ -22,4 +22,3 @@ Use the dark lockup on Deep Ink, and Action Jade for white-on-jade primary actio
 ## Art direction for future additions
 
 Use a contemporary working environment in Amman, soft architectural daylight, restrained jade details, tactile materials and real tool use. Anchor the composition around a single professional action. Preserve important hands, equipment and faces in a mobile crop. Generate new local photographs for a different scenario and compress before release.
-

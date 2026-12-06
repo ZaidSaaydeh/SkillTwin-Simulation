@@ -16,6 +16,8 @@ pnpm start
 
 Open [the studio](http://127.0.0.1:4173). The application serves the built React app and its API from the same origin. Start Maria’s service separately at `http://127.0.0.1:8000`. Simulations remain usable during an engine outage, and submitted evidence is retained for retry.
 
+The final release integrates the completed source at `0195e6f`. See the [release verification](docs/RELEASE_2026_12_06.md) and [updated Replit integration instructions](docs/REPLIT_INTEGRATION.md). The prior release is recoverable through `initial-release-2026-12-05`.
+
 Use **Teacher** beside the language switcher to inspect saved practice or open the **Demo classroom**. See the [Teacher Dashboard guide](docs/TEACHER_DASHBOARD.md) for analytics, evidence, local notes and the browser-scoped demo access model.
 
 For frontend development, run `pnpm start` and `pnpm dev` in separate terminals. Vite proxies the API to port 4173.

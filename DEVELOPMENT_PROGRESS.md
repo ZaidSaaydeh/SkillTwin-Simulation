@@ -157,3 +157,10 @@ Visual audit caught the mobile review control covering mission navigation and in
 - Added docs/RELEASE_2026_12_06.md and docs/REPLIT_INTEGRATION.md. Updated README and the team handoff with preview setup, internal engine routing, secure cookies and the explicit production SQLite persistence integration requirement. Historical Arabic completion notes now link to the release report.
 - The final source derives from 0195e6f, with documentation-only additions for publication. This release branch descends from previous main 55afd52. Preserve that commit through initial-release-2026-12-05 and publish using a regular fast-forward push.
 - Remaining delivery action is the final committed-tree audit, atomic main/tag push and independent remote hash/tree/visibility verification. Replit deployment remains outside this request. Shared storage, teacher authorization and valid-key Gemini validation remain integration work.
+
+## GitHub publication verified - 6 December 2026
+
+- Published the final implementation and handoff as 2b43666f76562cab480c367815bfdfff73a3b163 on remote main using an atomic, fast-forward push. GitHub's commit API and fetched Git refs both returned that hash and tree d7301da46ba371af2529a7668a1247877021e7f5, matching the audited release worktree.
+- Verified the annotated initial-release-2026-12-05 tag resolves to previous release 55afd522f5a9d2082604be721695ab561e9b587f. The new release retains that commit in its main ancestry. GitHub still reports public visibility and main as the default branch.
+- Final committed-tree audit inspected 107 paths and 88 text files with no confirmed secret or forbidden path. The runtime, tests, assets and lockfile match completed development source 0195e6f. The clean install/build, 23 regression tests, four browser suites and live engine scenarios passed.
+- This documentation-only checkpoint records the publication receipt. The next integration step is the separate Replit workspace procedure in docs/REPLIT_INTEGRATION.md, including durable storage, existing engine connectivity and authenticated teacher/roster integration. No Replit deployment was performed.

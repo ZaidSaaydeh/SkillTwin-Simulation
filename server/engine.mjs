@@ -2,12 +2,12 @@ import { check } from "./common.mjs";
 import { atomic } from "./storage.mjs";
 export function assessment(core, { url, timeout = 180000 }) {
   const active = new Map();
-  async function post(path, body) {
+  async function post(path, body, requestTimeout = timeout) {
     const r = await fetch(new URL(path, url), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(timeout),
+      signal: AbortSignal.timeout(requestTimeout),
     });
     if (!r.ok) throw Error("engine_unavailable");
     return r.json();

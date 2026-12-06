@@ -30,11 +30,11 @@ Current inspected commit is 4d80168581b3f509ec9da9cfb74d25b353a916d2. Both appro
 
 The reference engine’s no-premise nli.check branch omitted a conflict property. assess.py read that property and raised KeyError for claim-free attempts. The user approved adding `"conflict": False` to that result. The isolated checkout contains commit 2b2bf1c with this one-line change. Claim-free incomplete, complete and corrected NET1 submissions now return real reports. docs/engine-empty-claims.patch contains the exact change for Maria’s review and authorized integration. Its reverse applicability was checked against the local engine.
 
-The public handoff prompt suggests logging connect on every graph change and altering unit JSON if topology differs. This simulator follows the later master prompt. Removal is an internal action with an updated topology record. The engine configuration stays authoritative. Its optional Unit 12 and teacher dashboard proposal remain outside this component’s scope.
+The simulator records cable removal as an internal action with an updated topology record, as specified in the master prompt. The engine configuration stays authoritative. This component supports IT Unit 4 and Business Unit 3.
 
 ## Teacher integration
 
-Import classSummary from server/teacher.mjs within the team’s authorized server context. It submits actual latest reports per session to Maria’s /class-summary endpoint. Demo cohorts are selected explicitly with includeDemo. No teacher route is exposed to student capabilities. The existing dashboard should supply its own authorization, roster selection and UI.
+The Teacher Dashboard has same-origin routes under /api/sim/teacher and reuses the existing browser capability. Its role toggle provides demo navigation. To expose school-wide data, add the shared application’s authenticated teacher access and roster checks. The existing classSummary helper remains available to authorized server callers. See the [Teacher Dashboard guide](TEACHER_DASHBOARD.md) for data provenance, note storage and route contracts.
 
 ## Deployment acceptance
 

@@ -14,7 +14,7 @@ The standalone component uses React, TypeScript and Vite, with a Node 24 HTTP se
 | server/requirements.json | Requirement labels and original hints from the two approved unit files |
 | server/demo.mjs | Explicitly labelled fictional presenter actions |
 | server/engine.mjs | Server-to-server assessment and feedback with persisted results |
-| server/teacher.mjs | Class-summary integration function for the team’s authenticated backend |
+| server/teacher.mjs | Browser-scoped teacher overview, real reports and evidence, isolated notes, demo cohort and class-summary integration |
 | src | Presentation, local drafts and API requests |
 | tests | Domain, core, live and browser checks |
 
@@ -78,5 +78,5 @@ No model output is invented during outages. Reports display real engine training
 
 ## Limits
 
-Capabilities support a local demonstration, without school identity management. Browser-cookie deletion removes access to that browser’s attempts. SQLite durability depends on a persistent deployment volume. In-memory worker coordination is appropriate for one process. A teacher dashboard and production authentication are outside this component’s approved ownership. Google Fonts is optional and local system fonts provide fallback. Existing local presentation images were reused as studio illustrations.
+Capabilities support a local demonstration, without school identity management. Browser-cookie deletion removes access to that browser’s attempts. SQLite durability depends on a persistent deployment volume. In-memory worker coordination is appropriate for one process. The teacher dashboard exposes capability-scoped practice and the labeled demo classroom. School-wide authorization requires the team's authenticated roles and roster mapping. IBM Plex fonts and original generated editorial images are hosted locally. See docs/TEACHER_DASHBOARD.md and docs/ASSET_INVENTORY.md for the current implementation.
 

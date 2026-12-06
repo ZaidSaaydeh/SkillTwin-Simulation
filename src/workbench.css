@@ -1,0 +1,293 @@
+.instrument {
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.instrument > header {
+  background: #182f3a;
+  color: #f4f8f7;
+}
+.instrument header b {
+  color: #c5ef72;
+  background: #294247;
+}
+.network-map {
+  height: clamp(340px, 34vw, 480px);
+  background-color: #132b36;
+  background-image: radial-gradient(#48616b 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.network-map line {
+  stroke: #79e7cf;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: none;
+  animation: cable-in 0.22s ease-out;
+}
+.network-map .device {
+  width: clamp(64px, 6.1vw, 92px);
+  height: auto;
+  min-height: 58px;
+  padding: 4px;
+  gap: 0;
+  background: #193441;
+  color: #fff;
+  border: 1px solid #73909a;
+  box-shadow: none;
+  border-radius: 6px;
+}
+.device img {
+  display: block;
+  width: 100%;
+  height: clamp(39px, 3.6vw, 55px);
+}
+.network-map .device b {
+  font: 600 12px var(--mono);
+}
+.network-map .device[data-connected="true"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  background: var(--jade);
+  border-radius: 50%;
+}
+.network-map .device.selected {
+  border: 2px solid var(--lime);
+  background: #284b52;
+  outline: 2px solid #0c1b23;
+}
+.network-map .device:focus-visible {
+  outline: 3px solid #fff;
+}
+.inspector > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text);
+  padding: 14px 2px;
+  border-top: 2px solid var(--link);
+  font-weight: 600;
+}
+.inspector > summary:after {
+  content: "+";
+  font-size: 20px;
+}
+.inspector[open] > summary:after {
+  content: "−";
+}
+.inspector[open] > .panel {
+  animation: reveal 0.15s ease-out;
+}
+.brief-photo {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 17vw, 230px);
+  object-fit: cover;
+  object-position: center 46%;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+.work-content,
+.work-grid > *,
+.inspector {
+  min-width: 0;
+}
+.workspace-head,
+.mission-number,
+.inventory dd,
+.terminal,
+.event-detail,
+.balance-chart b,
+td input,
+.workspace-head small,
+.teacher-level-badge {
+  font-family: var(--mono), var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.mission-title h1 {
+  font-size: clamp(2rem, 3vw, 3.3rem);
+}
+.mission-nav nav button.current {
+  box-shadow: inset 3px 0 var(--link);
+}
+[dir="rtl"] .mission-nav nav button.current {
+  box-shadow: inset -3px 0 var(--link);
+}
+.terminal {
+  background: #102633;
+  color: #d7eee8;
+  border-radius: 5px;
+}
+.terminal em {
+  color: #88e6cc;
+}
+.bar-track {
+  direction: ltr;
+  position: relative;
+  height: 15px;
+  background: var(--canvas);
+  border-radius: 0;
+}
+.bar-track::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--dim);
+}
+.bar-track i {
+  position: absolute;
+  left: 50%;
+  background: var(--link);
+}
+.bar-track i.negative {
+  left: auto;
+  right: 50%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--warning) 0 3px,
+    var(--warn-bg) 3px 5px
+  );
+  border: 1px solid var(--warning);
+}
+.be-plot text {
+  fill: var(--dim);
+}
+.be-plot svg {
+  direction: ltr;
+}
+.plot-key span:before {
+  border-color: var(--link);
+}
+.plot-key span + span:before {
+  border-color: var(--warning);
+}
+.balance-chart b {
+  font-size: 12px;
+}
+.balance-chart > div {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.control-row,
+.review-list > div {
+  border-color: var(--border);
+}
+.work-grid[data-unit="bus_u3"] .ledger {
+  border-inline-start: 3px solid var(--link);
+}
+.metric b,
+.calculator output {
+  font-variant-numeric: tabular-nums;
+}
+.work-grid input,
+.work-grid select {
+  min-height: 40px;
+}
+.mission-nav nav button.current b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@keyframes reveal {
+  from {
+    opacity: 0.4;
+  }
+}
+@keyframes cable-in {
+  from {
+    stroke-dasharray: 2 6;
+    opacity: 0.5;
+  }
+}
+@media (min-width: 1000px) {
+  .mission-nav {
+    align-self: start;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow: auto;
+    min-height: 100vh;
+  }
+}
+@media (max-width: 800px) {
+  .mission-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    padding-block: 10px;
+  }
+  .mission-nav > button:first-child {
+    grid-area: 1/1;
+    justify-self: start;
+  }
+  .mission-nav > button:last-child {
+    grid-area: 1/2;
+    position: static;
+    justify-self: end;
+  }
+  .mission-nav nav {
+    grid-area: 2/1/3/3;
+    min-width: 0;
+    margin: 2px 0;
+  }
+  .mission-nav nav button {
+    min-height: 42px;
+  }
+  .mission-nav nav button.current {
+    scroll-margin-inline: 12px;
+  }
+}
+:root:not([data-theme="dark"]) .teacher-shell .teacher-skill.strong,
+:root:not([data-theme="dark"]) .status.VERIFIED {
+  background: #f2faf3;
+  color: var(--success);
+}
+input[type="number"],
+.inventory dd,
+.terminal {
+  direction: ltr;
+}
+.toast {
+  pointer-events: none;
+}
+.toast.error {
+  pointer-events: auto;
+}
+.orientation {
+  margin-block: 18px;
+}
+.orientation dialog {
+  background: var(--paper);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: clamp(18px, 4vw, 32px);
+  width: min(560px, 92vw);
+  max-height: 84vh;
+  box-shadow: var(--shadow);
+}
+.orientation dialog::backdrop {
+  background: #08182299;
+}
+.orientation dialog h2 {
+  margin-top: 0;
+}
+.orientation dl > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.orientation dt {
+  font-weight: 600;
+}
+.orientation dd {
+  margin: 4px 0;
+  color: var(--dim);
+}
+.orientation form {
+  display: flex;
+  justify-content: flex-end;
+}

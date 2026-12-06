@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useT, tasks, titles, type Session, type Act } from "./model";
 import { Evidence, Metric } from "./shared";
+import { SkillSignature, AttemptHistory } from "./SkillSignature";
 import { label } from "./language";
 export function Review({ s, act }: { s: Session; act: Act }) {
   const t = useT();
@@ -55,7 +56,7 @@ export function ReportView({ s, act }: { s: Session; act: Act }) {
     previous = s.previous[0];
   if (!r)
     return (
-      <section className="panel assessment-state">
+      <section className="panel assessment-state" role="status">
         {s.status === "ASSESSMENT_FAILED" ? (
           <AlertTriangle size={38} />
         ) : (
@@ -103,6 +104,7 @@ export function ReportView({ s, act }: { s: Session; act: Act }) {
           <b>{r.practice_level}</b>
         </div>
       </section>
+      <SkillSignature report={r} lang={s.lang} />
       <section className="panel">
         <h3>{t("Skills and progress", "المهارات والتقدم")}</h3>
         <div className="skills">
@@ -119,13 +121,50 @@ export function ReportView({ s, act }: { s: Session; act: Act }) {
                     t("Previous", "السابق") +
                     " " +
                     (previous.report.skills.find((x) => x.id === sk.id)
-                      ?.verified ?? 0) +
+                      ?.verified ?? "—") +
                     "/" +
                     sk.total}
               </small>
             </div>
           ))}
         </div>
+        <AttemptHistory items={[...s.previous, { num: s.num, report: r }]} />
+        {previous && (
+          <div className="report-compare">
+            <table>
+              <caption>
+                {t("Side-by-side assessment", "المقارنة جنباً إلى جنب")}
+              </caption>
+              <thead>
+                <tr>
+                  <th>{t("Skill", "المهارة")}</th>
+                  <th>
+                    {t("Attempt", "المحاولة")} {previous.num}
+                  </th>
+                  <th>
+                    {t("Attempt", "المحاولة")} {s.num}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.skills.map((sk) => {
+                  const old = previous.report.skills.find(
+                    (x) => x.id === sk.id,
+                  );
+                  return (
+                    <tr key={sk.id}>
+                      <th>{sk.name[s.lang]}</th>
+                      <td>{old ? old.verified + "/" + old.total : "—"}</td>
+                      <td>
+                        {sk.verified}/{sk.total}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
         {previous && (
           <p>
             {t("Practice level comparison", "مقارنة مستوى التدريب")} ·{" "}

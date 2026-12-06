@@ -1,20 +1,12 @@
 import React, { useState } from "react";
-import {
-  Router,
-  Network,
-  Server,
-  Monitor,
-  Printer,
-  Cable,
-  Unplug,
-} from "lucide-react";
+import { Network, Cable, Unplug } from "lucide-react";
 const points = [
-  ["Router", 50, 16, Router],
-  ["Switch", 50, 47, Network],
-  ["Server", 18, 36, Server],
-  ["PC1", 17, 77, Monitor],
-  ["PC2", 61, 81, Monitor],
-  ["Printer", 83, 46, Printer],
+  ["Router", 50, 16],
+  ["Switch", 50, 47],
+  ["Server", 18, 36],
+  ["PC1", 17, 77],
+  ["PC2", 61, 81],
+  ["Printer", 83, 46],
 ] as const;
 type Props = {
   links: string[][];
@@ -63,11 +55,19 @@ export function NetworkMap({ links, act, ar, busy }: Props) {
               );
             })}
           </svg>
-          {points.map(([id, x, y, Icon]) => (
+          {points.map(([id, x, y]) => (
             <button
               type="button"
               key={id}
               aria-pressed={first === id}
+              data-connected={links.some((pair) => pair.includes(id))}
+              aria-description={
+                first === id
+                  ? t("Selected cable end", "طرف الكابل المحدد")
+                  : links.some((pair) => pair.includes(id))
+                    ? t("Cabled", "موصول بكابل")
+                    : t("No cable", "بلا كابل")
+              }
               className={"device " + (first === id ? "selected" : "")}
               style={{ left: x + "%", top: y + "%" }}
               disabled={busy}
@@ -82,7 +82,7 @@ export function NetworkMap({ links, act, ar, busy }: Props) {
               }}
               onClick={() => pick(id)}
             >
-              <Icon size={24} />
+              <img src={"/equipment/" + id + ".svg"} alt="" draggable={false} />
               <b>{id}</b>
             </button>
           ))}

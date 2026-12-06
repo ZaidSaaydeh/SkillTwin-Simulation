@@ -7,11 +7,10 @@ import {
   ChevronRight,
   FlaskConical,
   Globe2,
-  GraduationCap,
-  Layers3,
+  Moon,
+  Sun,
   LoaderCircle,
   Play,
-  HelpCircle,
 } from "lucide-react";
 import {
   Locale,
@@ -31,8 +30,27 @@ import { NetworkTools } from "./NetworkTools";
 import { FinanceTools } from "./FinanceTools";
 import { Evidence, Hints, Notes } from "./shared";
 import { ReportView, Review } from "./Reports";
+import { DemoRoleToggle, TeacherDashboardShell } from "./teacher/Dashboard";
+import { Orientation } from "./Orientation";
+import { LandingHero, LearningCycle } from "./Landing";
+function preference(key: string, fallback: string) {
+  try {
+    return localStorage.getItem("studio:" + key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
 function Studio() {
-  const [lang, setLang] = useState<Lang>("en"),
+  const [landing, setLanding] = useState(
+    !location.hash || location.hash === "#home",
+  );
+  const [theme, setTheme] = useState(() =>
+    preference("theme", "light") === "dark" ? "dark" : "light",
+  );
+  const [view, setView] = useState<"student" | "teacher">("student");
+  const [lang, setLang] = useState<Lang>(() =>
+      preference("language", "en") === "ar" ? "ar" : "en",
+    ),
     [s, setS] = useState<Session | null>(null),
     [list, setList] = useState<Summary[]>([]),
     [busy, setBusy] = useState(false),
@@ -67,7 +85,7 @@ function Studio() {
   useEffect(() => {
     void refreshList()
       .then(() =>
-        location.hash.length > 1
+        /^#[\da-f-]{36}$/i.test(location.hash)
           ? load(location.hash.slice(1))
           : setLoading(false),
       )
@@ -79,7 +97,12 @@ function Studio() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  }, [lang]);
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("studio:language", lang);
+      localStorage.setItem("studio:theme", theme);
+    } catch {}
+  }, [lang, theme]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 4500);
@@ -185,24 +208,46 @@ function Studio() {
       demo,
     });
   }
-  function home() {
+  function home(isLanding = false) {
+    setLanding(isLanding);
+    window.scrollTo(0, 0);
     live.current = null;
     setS(null);
-    location.hash = "";
+    history.replaceState(null, "", isLanding ? location.pathname : "#studios");
     setNotice("");
     void refreshList().catch(() => setError("storage_unavailable"));
   }
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view, landing, s?.id, s?.mission, s?.status]);
   const editable = s && ["CREATED", "ACTIVE", "REVIEW"].includes(s.status);
   return (
     <Locale.Provider value={lang}>
       <div className="app" dir={lang === "ar" ? "rtl" : "ltr"}>
-        <a className="skip" href="#main">
+        <a
+          className="skip"
+          href="#main"
+          onClick={(e) => {
+            e.preventDefault();
+            const target = document.getElementById("main");
+            target?.setAttribute("tabindex", "-1");
+            target?.focus();
+            target?.scrollIntoView();
+          }}
+        >
           {tr("Skip to workspace", "تجاوز إلى مساحة العمل")}
         </a>
         <header className="topbar">
-          <button className="brand" onClick={home} disabled={busy}>
+          <button
+            className="brand"
+            onClick={() => {
+              setView("student");
+              home(true);
+            }}
+            disabled={busy}
+          >
             <span className="brandmark">
-              <Layers3 size={25} />
+              <img src="/brand/app-icon.svg" alt="" width="38" height="38" />
             </span>
             <span>
               SkillTwin <b>AI</b>
@@ -210,10 +255,29 @@ function Studio() {
             </span>
           </button>
           <nav>
-            <button className="textbtn" onClick={home}>
+            <button
+              className="textbtn"
+              aria-current={
+                !s && !landing && view === "student" ? "page" : undefined
+              }
+              onClick={() => {
+                setView("student");
+                home();
+              }}
+            >
               <FlaskConical size={17} />
               {tr("Practice studios", "مختبرات التدريب")}
             </button>
+            <button
+              className="theme-button"
+              title={tr("Change theme", "تغيير المظهر")}
+              aria-label={tr("Dark mode", "الوضع الداكن")}
+              aria-pressed={theme === "dark"}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            >
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+            <DemoRoleToggle view={view} setView={setView} />
             <button
               className="lang"
               disabled={busy}
@@ -228,7 +292,11 @@ function Studio() {
             </button>
           </nav>
         </header>
-        <main id="main" className={s ? "workspace" : "catalog"}>
+        <main
+          id={view === "student" ? "main" : undefined}
+          hidden={view === "teacher"}
+          className={s ? "workspace" : "catalog"}
+        >
           {loading ? (
             <div className="loading">
               <LoaderCircle className="spin" />
@@ -236,36 +304,22 @@ function Studio() {
             </div>
           ) : !s ? (
             <>
+              {landing && (
+                <LandingHero
+                  studios={() => home()}
+                  demo={() => start("it_u4", true)}
+                />
+              )}
               <div className="catalog-heading">
                 <div>
                   <p className="eyebrow">
-                    {tr("YOUR NEXT STEP STARTS HERE", "خطوتك القادمة تبدأ هنا")}
+                    {tr("Vocational learning", "التعلّم المهني")}
                   </p>
-                  <h1>
-                    {tr("Build skills.", "اكتسب المهارات.")}
-                    <br />
-                    <span>
-                      {tr("Be ready for the real world.", "استعد لعالم العمل.")}
-                    </span>
-                  </h1>
-                  <p>
-                    {tr(
-                      "Step into a workplace, make decisions and see what your skills can do.",
-                      "ادخل بيئة العمل واتخذ القرارات واكتشف ما تستطيع مهاراتك إنجازه.",
-                    )}
-                  </p>
-                </div>
-                <div className="intro-card">
-                  <GraduationCap size={29} />
-                  <strong>
-                    {tr("A space to learn by doing", "مساحة للتعلم بالممارسة")}
-                  </strong>
-                  <p>
-                    {tr(
-                      "Every action becomes evidence. Feedback shows where to practise next.",
-                      "كل إجراء يصبح دليلاً. تساعدك الملاحظات في تحديد ما تتدرب عليه لاحقاً.",
-                    )}
-                  </p>
+                  {landing ? (
+                    <h2>{tr("Practice studios", "مختبرات التدريب")}</h2>
+                  ) : (
+                    <h1>{tr("Practice studios", "مختبرات التدريب")}</h1>
+                  )}
                 </div>
               </div>
               <div className="studio-cards">
@@ -279,11 +333,11 @@ function Studio() {
                       }
                       alt={tr(
                         i
-                          ? "Student reviewing business records"
-                          : "Students practising network skills",
+                          ? "Café manager working with a ledger and calculator"
+                          : "Network switch and patch leads on an office workbench",
                         i
-                          ? "طالبة تراجع سجلات العمل"
-                          : "طلاب يتدربون على مهارات الشبكات",
+                          ? "مديرة مقهى تراجع السجل المالي بآلة حاسبة"
+                          : "مبدّل شبكة وكابلات توصيل في مكتب",
                       )}
                     />
                     <div>
@@ -329,6 +383,15 @@ function Studio() {
                   <ChevronRight size={17} />
                 </button>
               </section>
+              {landing && (
+                <LearningCycle
+                  studios={() => home()}
+                  teacher={() => {
+                    setView("teacher");
+                    window.scrollTo(0, 0);
+                  }}
+                />
+              )}
               {list.length > 0 && (
                 <section className="panel">
                   <h3>{tr("Your saved attempts", "محاولاتك المحفوظة")}</h3>
@@ -350,7 +413,7 @@ function Studio() {
           ) : (
             <>
               <aside className="mission-nav">
-                <button className="textbtn" onClick={home}>
+                <button className="textbtn" onClick={() => home()}>
                   <ArrowLeft size={16} />
                   {tr("All studios", "جميع المختبرات")}
                 </button>
@@ -360,11 +423,12 @@ function Studio() {
                   {s.demo ? "DEMO · " : ""}
                   {tr("Attempt", "المحاولة")} {s.num}
                 </span>
-                <nav aria-label={tr("Missions", "المهام")}>
+                <nav tabIndex={0} aria-label={tr("Missions", "المهام")}>
                   {tasks[s.unit].map((id, i) => (
                     <button
                       disabled={busy || !editable || s.demo}
                       key={id}
+                      aria-current={s.mission === id ? "step" : undefined}
                       className={s.mission === id ? "current" : ""}
                       onClick={() => act("enter", {}, id)}
                     >
@@ -417,6 +481,15 @@ function Studio() {
                 </div>
                 {s.status === "CREATED" ? (
                   <section className="brief panel">
+                    <img
+                      className="brief-photo"
+                      src={
+                        s.unit === "it_u4"
+                          ? "/media/network-lab.webp"
+                          : "/media/finance-lab.webp"
+                      }
+                      alt=""
+                    />
                     <p className="eyebrow">
                       {tr("YOUR BRIEFING", "إحاطة المهمة")}
                     </p>
@@ -432,21 +505,7 @@ function Studio() {
                             "أنت مساعد مالي في مقهى بعمان. ساعد المالك في التخطيط للسيولة وفهم نقطة التعادل والتعامل مع تأخر الدفع.",
                           )}
                     </p>
-                    <details>
-                      <summary>
-                        <HelpCircle size={18} />
-                        {tr(
-                          "How to use your workbench",
-                          "كيفية استخدام مساحة العمل",
-                        )}
-                      </summary>
-                      <p>
-                        {tr(
-                          "Choose missions from the side navigation. Use labelled controls or select two devices to connect a cable. Record your own reasoning in Field notes. Hints are optional. Return to earlier missions to investigate and correct mistakes.",
-                          "اختر المهام من القائمة الجانبية. استخدم الأدوات المسمّاة أو اختر جهازين لتوصيل كابل. سجّل أسبابك في ملاحظات العمل. التلميحات اختيارية ويمكن العودة للمهام السابقة لتصحيح الأخطاء.",
-                        )}
-                      </p>
-                    </details>
+                    <Orientation unit={s.unit} />
                     <button
                       className="primary"
                       disabled={busy}
@@ -504,7 +563,7 @@ function Studio() {
                         </button>
                       </section>
                     )}
-                    <div className="work-grid">
+                    <div className="work-grid" data-unit={s.unit}>
                       <div>
                         <fieldset disabled={busy || s.demo}>
                           {s.unit === "it_u4" ? (
@@ -551,12 +610,17 @@ function Studio() {
                         )}
                       </div>
                       <aside>
-                        <Evidence s={s} />
-                        {!s.demo && (
-                          <fieldset disabled={busy}>
-                            <Hints key={s.mission} s={s} act={act} />
-                          </fieldset>
-                        )}
+                        <details className="inspector" open>
+                          <summary>
+                            {tr("Workbench inspector", "مفتّش مساحة العمل")}
+                          </summary>
+                          <Evidence s={s} />
+                          {!s.demo && (
+                            <fieldset disabled={busy}>
+                              <Hints key={s.mission} s={s} act={act} />
+                            </fieldset>
+                          )}
+                        </details>
                       </aside>
                     </div>
                   </>
@@ -565,7 +629,8 @@ function Studio() {
             </>
           )}
         </main>
-        {error && (
+        {view === "teacher" && <TeacherDashboardShell lang={lang} />}
+        {view === "student" && error && (
           <div role="alert" className="toast error">
             {label(error, tr)}
             <button
@@ -583,7 +648,7 @@ function Studio() {
             </button>
           </div>
         )}
-        {!error && (busy || notice) && (
+        {view === "student" && !error && (busy || notice) && (
           <div className="toast" role="status">
             {busy ? (
               <>

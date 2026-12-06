@@ -77,5 +77,17 @@ The following review uses four stakeholder perspectives. It was performed by the
 3. A valid-key Gemini generation round trip was unavailable. The actual no-key template fallback and the engine’s guardrail regression checks passed.
 4. Production school authentication, multi-process worker leases, screen-reader certification and real student usability research are outside this local verification.
 
-Browser checks generate optional captures in the ignored test-results/ directory. Generated captures were removed from the workspace after the final pass. Local preview is available at http://127.0.0.1:4173 while the service is running.
+## Teacher Dashboard add-on verification
+
+The production build and all **23 simulator tests** passed, including three new API tests for browser scope, demo data, evidence integrity, note isolation, and unavailable engine summaries.
+
+Chrome verified the role toggle beside the language control, the same student mission and unsaved draft after returning, both classroom data sources, all roster filters, real engine teaching focus, report detail, submitted evidence, notes, and U → D comparison. Layout checks covered 360, 390, 768 and 1440 pixels, including the mobile skill cards and Arabic RTL.
+
+The existing student browser, accessibility and guided demo suites passed. Live assessment returned U then D for Networking, D for Finance, and teacher-review flags for contradictory Finance claims. The teacher fixture was generated separately with the real engine and contains five fictional learner series and six assessments spanning U, P, M and D.
+
+Browser checks generate captures in the ignored test-results/ directory. The latest design pass retains selected captures in docs/screenshots. Local preview is available at http://127.0.0.1:4173 while the service is running.
+
+## Skill Intelligence Studio verification
+
+The final design build and 23 regression tests passed. Chrome verified 408 responsive states across English/Arabic, Light/Dark and six viewport widths. The 136 axe-core scans reported zero violations. The student, teacher, keyboard/touch and guided-demo browser suites passed. Live assessment verified both simulation units and claim-free topology evidence. The [design verification report](DESIGN_VERIFICATION.md) records the exact scope, corrected defects, reproducible commands, screenshots and limits.
 

@@ -1,6 +1,28 @@
 # UI and interaction handoff
 
-The presentation layer is independent of server simulation logic. Colors, spacing, borders and typography begin in src/style.css. Existing local presentation images provide illustrative studio cards. Replace those assets and CSS tokens during the visual identity phase.
+The Skill Intelligence Studio frontend uses React, TypeScript, local IBM Plex fonts and the Twin Core identity. Start at the editorial landing page, open the studio catalog or select a preview to start practice directly. Existing session URLs continue to restore their saved attempt.
+
+## Design system
+
+| Source | Responsibility |
+| --- | --- |
+| src/tokens.css | Typeface registration, Jade palette, semantic surface and text pairs, spacing, elevations, focus and theme overrides |
+| src/studio.css and src/style.css | Navigation, responsive shell, landing, form controls, panels, buttons, notices and reduced motion |
+| src/workbench.css, NetworkMap, FinanceTools | Interactive equipment, inspector, native orientation dialog, numeric chart alternatives and technical direction |
+| src/SkillSignature.tsx and src/signature.css | Report-based skill modules, accessible result summary, linked requirement evidence and attempt timeline |
+| src/teacher | Cohort selector, classroom sections, review queue, heatmap, learner details and notes |
+
+First-time visitors see English and Light mode. The browser stores language and theme preferences. An opened practice session restores its own saved language. Switching perspectives preserves the student component and its pending field notes. Focus the briefing guide and press Escape to dismiss it. The inspector groups optional hints and evidence and opens by default.
+
+## Data boundaries
+
+A cable shows a physical connection. The connectivity console owns the test result. Finance charts use server state and submitted worksheet values. Positive and negative balances extend from a common zero, and risk projections share a range. Both chart types have numeric alternatives.
+
+The signature joins each returned requirement to a skill through its engine-provided skill ID. Buttons expose verified/total counts, status text, cited log IDs and review flags. Missing associations have an explicit unavailable state. The student report compares the prior report and current report side by side. The chronological list uses attempt order, even when the level falls. The teacher can select two assessed attempts in the comparison controls.
+
+Teacher navigation leads to Class Overview, Skill Intelligence, Attempts Directory and Review & Teaching. A learner opens a dedicated detail view. Only records allowed by the selected cohort and existing browser capability appear. Class-summary recommendations and local requirement-based suggestions identify their source. Learner feedback source attribution is available in the student report.
+
+See [asset inventory](ASSET_INVENTORY.md) for ownership, variants, font licenses and local file names. See [visual verification](DESIGN_VERIFICATION.md) for screenshots, test scope and remaining limits.
 
 ## Functional screens
 
@@ -26,7 +48,7 @@ NetworkMap, Metric, BalanceChart, Evidence, Hints, Notes, Review and ReportView 
 
 Each action provides a visual state change or textual confirmation. The evidence timeline preserves errors and corrections. Pending submission disables duplicate controls. Outages retain state and show retry. Empty tools show clear entry instructions. Progress and practice levels have separate labels.
 
-Native buttons, labels, selects and textareas support keyboard and touch. Network cables have a two-button alternative to drag. Charts include numeric alternatives. Arabic uses RTL, while addresses and terminal strings retain LTR. Focus outlines are visible and animations respect reduced-motion settings. Layout checks cover 360, 390, 768 and 1440 pixels. Screen-reader certification and user research with actual learners remain future validation activities.
+Native buttons, labels, selects and textareas support keyboard and touch. Network cables have a two-button alternative to drag. Charts include numeric alternatives. Arabic uses RTL, while addresses and terminal strings retain LTR. The mobile mission strip stays keyboard-focusable after submission disables its buttons. Focus outlines are visible and animations respect reduced-motion settings. Layout checks cover 360, 390, 768, 1024, 1440 and 1920 pixels. Screen-reader certification and user research with actual learners remain future validation activities.
 
 | Design area | Behavior to retain |
 | --- | --- |

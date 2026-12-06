@@ -130,6 +130,7 @@ export type Skill = {
   total: number;
 };
 export type Requirement = {
+  skill?: string;
   id: string;
   criterion: string;
   description: Text;

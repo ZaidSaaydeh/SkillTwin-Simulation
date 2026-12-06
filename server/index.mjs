@@ -4,6 +4,7 @@ import { resolve, extname, sep } from "node:path";
 import { readFile, stat } from "node:fs/promises";
 import { createCore } from "./core.mjs";
 import { assessment } from "./engine.mjs";
+import { teacherRoutes } from "./teacher.mjs";
 import { check, units, Fault } from "./common.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 export function app({
@@ -13,6 +14,7 @@ export function app({
 } = {}) {
   const core = createCore(file),
     engine = assessment(core, { url: engineUrl, timeout });
+  const teacher = teacherRoutes(core, engine);
   const server = http.createServer(async (req, res) => {
     const json = (code, data) => {
       res.writeHead(code, {
@@ -102,6 +104,17 @@ export function app({
         );
       if (path === "/api/sim/units" && req.method === "GET")
         return json(200, units);
+      if (path === "/api/sim/teacher" || path.startsWith("/api/sim/teacher/"))
+        return json(
+          200,
+          await teacher({
+            path,
+            method: req.method,
+            query: url.searchParams,
+            body,
+            owner,
+          }),
+        );
       if (path === "/api/sim/sessions") {
         if (req.method === "GET") return json(200, core.list(owner));
         if (req.method === "POST")

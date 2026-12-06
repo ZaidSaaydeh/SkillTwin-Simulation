@@ -2,6 +2,8 @@
 
 Two interactive practice laboratories for BTEC students, with five IT Networking missions and three Business Finance missions. The server calculates simulation consequences and submits real evidence to Maria’s assessment service.
 
+The Skill Intelligence Studio interface includes an editorial landing page, the Twin Core identity, local IBM Plex typography, English/Arabic localization, persistent Light/Dark themes, interactive equipment and an evidence-driven Skill Signature. The [design verification report](docs/DESIGN_VERIFICATION.md) includes actual results and screenshots.
+
 ## Run locally
 
 Use Node 24 or later and pnpm 11 or later. Run these commands from a local clone of this repository.
@@ -13,6 +15,8 @@ pnpm start
 ```
 
 Open [the studio](http://127.0.0.1:4173). The application serves the built React app and its API from the same origin. Start Maria’s service separately at `http://127.0.0.1:8000`. Simulations remain usable during an engine outage, and submitted evidence is retained for retry.
+
+Use **Teacher** beside the language switcher to inspect saved practice or open the **Demo classroom**. See the [Teacher Dashboard guide](docs/TEACHER_DASHBOARD.md) for analytics, evidence, local notes and the browser-scoped demo access model.
 
 For frontend development, run `pnpm start` and `pnpm dev` in separate terminals. Vite proxies the API to port 4173.
 
@@ -38,6 +42,7 @@ node tests/early.mjs
 node tests/browser.mjs
 node tests/accessibility-browser.mjs
 node tests/demo-browser.mjs
+node tests/teacher-browser.mjs
 ```
 
 The live and early checks launch in-memory simulator instances and require the real assessment service. Browser checks require Google Chrome and a running simulator, with `SIM_TEST_URL` defaulting to `http://127.0.0.1:4173`. Set `SIM_DB=:memory:` when starting a dedicated browser test instance to keep test attempts out of the normal database. The live report and demo browser checks also require the real engine.
@@ -64,4 +69,7 @@ API keys belong to the engine process. The browser only calls the simulation ser
 - [Team handoff](docs/TEAM_HANDOFF.md) describes integration boundaries and startup.
 - [Testing and audit](docs/TESTING.md) reports executed checks and unresolved gates.
 - [UI handoff](docs/UI_HANDOFF.md) describes screens, components and states.
+- [Asset inventory](docs/ASSET_INVENTORY.md) lists original brand, photographic and equipment assets and font licenses.
+- [Design verification](docs/DESIGN_VERIFICATION.md) records the responsive and accessibility matrix and remaining integration limits.
+- [تقرير الإنجاز الكامل بالعربية](docs/COMPLETION_REPORT_AR.md) covers the implementation, tests, delivery state and remaining integrations.
 

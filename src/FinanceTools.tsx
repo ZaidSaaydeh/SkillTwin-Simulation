@@ -32,6 +32,12 @@ export function BalanceChart({
   return (
     <figure className="balance-chart">
       <figcaption>{title}</figcaption>
+      <small>
+        {t(
+          "Zero at centre · balances in JOD",
+          "الصفر في المنتصف · الأرصدة بالدينار",
+        )}
+      </small>
       {values.map((v, i) => (
         <div key={i}>
           <span>
@@ -41,7 +47,7 @@ export function BalanceChart({
             <i
               className={v !== null && v < 0 ? "negative" : ""}
               style={{
-                width: (Math.abs(v ?? 0) / max) * 100 + "%",
+                width: (Math.abs(v ?? 0) / max) * 50 + "%",
               }}
             />
           </div>
@@ -258,14 +264,14 @@ function CostChart({ data }: { data: Session["state"]["data"] }) {
         <polyline
           data-series="revenue"
           points={`30,${y(0)} 400,${y(revenue(maximumCups))}`}
-          stroke="#0f7462"
+          stroke="var(--link)"
           strokeWidth="3"
           fill="none"
         />
         <polyline
           data-series="cost"
           points={`30,${y(cost(0))} 400,${y(cost(maximumCups))}`}
-          stroke="#9a581f"
+          stroke="var(--warning)"
           strokeWidth="3"
           strokeDasharray="6 4"
           fill="none"
